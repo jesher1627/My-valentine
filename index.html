@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favorite Person</title>
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CSS STYLING --- */
+        :root {
+            --primary: #ff4757;
+            --secondary: #2f3542;
+            --glass: rgba(255, 255, 255, 0.25);
+            --glass-border: rgba(255, 255, 255, 0.5);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(45deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+            height: 100vh;
+            overflow: hidden; /* Lock scroll until logged in */
+            color: var(--secondary);
+        }
+
+        /* LOGIN SCREEN */
+        #login-screen {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: opacity 1s ease;
+        }
+
+        .glass-card {
+            background: var(--glass);
+            box-shadow: 0 8px 32px 0 rgba( 31, 38, 135, 0.37 );
+            backdrop-filter: blur( 4px );
+            -webkit-backdrop-filter: blur( 4px );
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            padding: 40px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+
+        input {
+            padding: 15px;
+            border-radius: 30px;
+            border: none;
+            width: 70%;
+            margin-top: 20px;
+            font-size: 1rem;
+            text-align: center;
+            outline: none;
+        }
+
+        .btn-main {
+            background: var(--primary);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            margin-top: 20px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: transform 0.2s;
+            box-shadow: 0 5px 15px rgba(255, 71, 87, 0.4);
+        }
+
+        .btn-main:hover { transform: scale(1.05); }
+
+        /* MAIN CONTENT */
+        #main-content {
+            display: none; /* Hidden by default */
+            height: 100vh;
+            overflow-y: auto;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            flex-direction: column;
+        }
+
+        h1 { font-family: 'Dancing Script', cursive; font-size: 4rem; color: #fff; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); }
+        
+        .timeline { padding: 50px 20px; max-width: 800px; margin: 0 auto; }
+        
+        .memory {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            opacity: 0; /* For animation */
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+
+        .memory img { width: 100px; height: 100px; object-fit: cover; border-radius: 50%; border: 3px solid var(--primary); }
+        .memory.show { opacity: 1; transform: translateY(0); }
+
+        /* PROPOSAL SECTION */
+        .proposal-area {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .btn-group { margin-top: 30px; position: relative; height: 100px; width: 300px; }
+        
+        #no-btn {
+            position: absolute;
+            background: #747d8c;
+        }
+
+        /* MUSIC CONTROL */
+        #music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            padding: 10px;
+            border-radius: 50%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+            z-index: 999;
+            display: none;
+        }
+
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="login-screen">
+        <div class="glass-card">
+            <h2><i class="fas fa-heart"></i> Specially made for My Lipok</h2>
+            <p>Take a guess... (DDMM)</p>
+            <input type="password" id="password" placeholder="our special day">
+            <button class="btn-main" onclick="checkLogin()">Unlock</button>
+            <p id="error-msg" style="color:red; font-size:0.8rem; display:none;">Ha I thought your smarter than me.tsk tsk try again ,mwah.</p>
+        </div>
+    </div>
+
+    <div id="music-control" onclick="toggleMusic()">
+        <i class="fas fa-music"></i>
+    </div>
+
+    <div id="main-content">
+        <header>
+            <h1>Hiii MY cherry</h1>
+            <p style="color: white; font-size: 1.2rem;">I tried my best, hope you like it. Scroll down...</p>
+            <i class="fas fa-chevron-down" style="color: white; margin-top: 20px; animation: bounce 2s infinite;"></i>
+        </header>
+
+        <div class="timeline">
+            <div class="memory">
+                <img src="photo1.jpeg" alt="Memory 1">
+                <div>
+                    <h3>Cuddling session</h3>
+                    <p>Hi honey , i love cuddling anytime, anywhere always with you hehehe.</p>
+                </div>
+            </div>
+
+            <div class="memory">
+                 <img src="photo2.jpeg" alt="Memory 2">
+                <div>
+                    <h3>Biggest bigbacker couple</h3>
+                    <p>Food food food, love eating anything and everything with you(love eating you too).</p>
+                </div>
+            </div>
+            
+            <div class="memory">
+                 <img src="photo3.jpeg" alt="Memory 3">
+                <div>
+                    <h3>WIFE & HUSBAND</h3>
+                    <p>We seriously are the best couple in the world, cant wait to get married.Am yours to keep, never leaving, bound to you, MY Soulmate. I LOVE YOU MY CHERRY.</p>
+                </div>
+            </div>
+
+            <div class="memory">
+                 <img src="photo4.jpg" alt="Memory 4">
+                <div>
+                    <h3>The start</h3>
+                    <p>we have come a long way and theres nothing stopping us. I have the much more greatest,bestest,better,gooder,beautifullest,smartest,funniest,kindest,loving and everyhthing girlfriend in the universe.I love how you love me hehe i shy.(ig should have clicked better pics huh during socials haha)</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="proposal-area">
+            <h1>Will you be my Valentine?</h1>
+            <div class="btn-group">
+                <button class="btn-main" id="yes-btn" onclick="sayYes()">YES, OBVIOUSLY!</button>
+                <button class="btn-main" id="no-btn" onmouseover="moveButton()">NO</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+    <script>
+        /* --- JAVASCRIPT LOGIC --- */
+        
+        // 1. LOGIN LOGIC
+        function checkLogin() {
+            const pass = document.getElementById('password').value;
+            // CHANGE '1402' TO YOUR PASSCODE
+            if (pass === "0802") { 
+                document.getElementById('login-screen').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('login-screen').style.display = 'none';
+                    document.getElementById('main-content').style.display = 'block';
+                    document.getElementById('music-control').style.display = 'block';
+                    playMusic();
+                }, 1000);
+            } else {
+                document.getElementById('error-msg').style.display = 'block';
+            }
+        }
+
+        // 2. MUSIC LOGIC
+        const audio = document.getElementById('bg-music');
+        function playMusic() {
+            audio.play();
+        }
+        function toggleMusic() {
+            if (audio.paused) { audio.play(); } else { audio.pause(); }
+        }
+
+        // 3. SCROLL ANIMATION
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        });
+        const hiddenElements = document.querySelectorAll('.memory');
+        hiddenElements.forEach((el) => observer.observe(el));
+
+        // 4. THE IMPOSSIBLE 'NO' BUTTON
+        function moveButton() {
+            const btn = document.getElementById('no-btn');
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 100);
+            btn.style.position = 'fixed'; // Make it break out of the container
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        // 5. THE 'YES' CELEBRATION
+        function sayYes() {
+            // Confetti Explosion
+            var duration = 3000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+                if (timeLeft <= 0) { return clearInterval(interval); }
+                var particleCount = 50 * (timeLeft / duration);
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+
+            // Change Text
+            document.querySelector('.proposal-area h1').innerHTML = "Mwaahh,hehe cant wait to see you tommorow! ❤️";
+            document.querySelector('.btn-group').style.display = 'none';
+        }
+
+        function randomInRange(min, max) {
+            return Math.random() * (max - min) + min;
+        }
+    </script>
+</body>
+</html>
